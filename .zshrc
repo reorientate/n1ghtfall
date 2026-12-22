@@ -1,6 +1,9 @@
 # ============================================================================
-# n1ghtfall v3.0.1 - Zsh Configuration
+# n1ghtfall 3.0.2
 # A really cool dark terminal theme for Zsh
+#
+# i dont update this alot, im a single dev and i dont pay much attention to this :(
+# but it doesnt mean that i dont like n1ghtfall :D
 #
 # NOTE: `nf-update` pulls the stock .zshrc from the reorientate/n1ghtfall
 # GitHub repo and overwrites this file, which would wipe these additions.
@@ -8,6 +11,35 @@
 # anything you keep tweaking into ~/.zshrc.local (sourced at the very end
 # of this file) instead of editing this file directly.
 # ============================================================================
+
+#          -|=
+#           |- - * - - = - - * - - #
+#  <[-=-=-=-|    Table of Contents    #
+#           |- - * - - = - - * - - #
+#          -|=
+# 
+#       [ Initialization ] > line ~45
+#       [ History Stuff  ] > line ~87
+#       [ Shell QoL      ] > line ~103
+#       [ Key Bindings   ] > line ~121
+#       [ PATHs          ] > line ~139
+#       [ Configuration  ] > line ~143
+#       [ Other Stuff    ] > line ~156
+#       [ Check4updates  ] > line ~161
+#       [ Update it      ] > line ~200
+#       [ Aliases        ] > line ~231
+#       >    [ File Related ] > line ~242
+#            [ System Info  ] > linw ~259
+#            [ Git Aliases  ] > line ~268
+#            [ Development? ] > line ~287
+#            [ Utilities    ] > line ~301
+#       [ Opt. Plugins   ] > line ~323
+#       [ fzf Compati... ] > line ~339
+#       [ Useful(?) Cmds ] > line ~378
+#       [ Banner         ] > line ~531
+#       [ Prompt         ] > line ~609
+#
+
 
 # ============================================================================
 # Initialization
@@ -18,16 +50,41 @@ zmodload zsh/complist
 zmodload zsh/datetime 2>/dev/null
 setopt correct_all
 
+source ~/.zgenom/zgenom.zsh
+
+typeset -gA ZSH_HIGHLIGHT_STYLES
+ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]='fg=220,bold'
+ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument]='fg=220,bold'
+ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg=magenta'
+ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=magenta'
+ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg=63,bold'
+ZSH_HIGHLIGHT_STYLES[single-hyphen-option]='fg=63,bold'
+ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=red,bg=red'
+ZSH_HIGHLIGHT_STYLES[path_pathseparator]='fg=cyan'
+ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=154,dim'
+ZSH_HIGHLIGHT_STYLES[redirection]='fg=153,dim'
+ZSH_HIGHLIGHT_STYLES[command]='fg=blue,bold'
+ZSH_HIGHLIGHT_STYLES[argument]='fg=53,bold'
+ZSH_HIGHLIGHT_STYLES[function]='fg=93,bold'
+ZSH_HIGHLIGHT_STYLES[builtin]='fg=blue,bold'
+ZSH_HIGHLIGHT_STYLES[assign]='fg=208,bold'
+ZSH_HIGHLIGHT_STYLES[comment]='fg=237,dim'
+ZSH_HIGHLIGHT_STYLES[alias]='fg=122'
+ZSH_HIGHLIGHT_STYLES[path]='fg=27'
+ZSH_HIGHLIGHT_STYLES[precommand]='fg=69'
+
+source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
 zstyle ':completion:*' menu select
 zstyle ':completion:*' list-colors ''
 zstyle ':completion:*' matcher-list 'm:{a-zA-Z}={A-Za-z}' 'r:|[._-]=* r:|=*'
 zstyle ':completion:*' completer _complete _match _approximate
 zstyle ':completion:*' use-cache yes
 zstyle ':completion:*' group-name ''
-zstyle ':completion:*:descriptions' format '%F{093}-- %d --%f'
+zstyle ':completion:*:descriptions' format '%F{054}|=-+-*-|=[ %F{057}%d%f %F{054}]=|-*-+-=|%f'
 
 # ============================================================================
-# History Configuration
+# History stuff
 # ============================================================================
 HISTFILE="${HOME}/.zsh_history"
 HISTSIZE=50000
@@ -43,36 +100,44 @@ setopt SHARE_HISTORY          # Share history across all open sessions
 setopt INC_APPEND_HISTORY     # Write to HISTFILE immediately, not on exit
 
 # ============================================================================
-# Shell Options
+# Shell QoL
 # ============================================================================
-setopt AUTO_CD                # Type a dir name to cd into it
-setopt AUTO_PUSHD             # cd pushes onto the directory stack
+setopt AUTO_CD                # Type a directory name to cd into it
+setopt AUTO_PUSHD             # cd will push onto the directory stack;
+                              # ^ i dont feel like looking up what stacks are :D
 setopt PUSHD_IGNORE_DUPS      # No duplicate entries in the dir stack
-setopt EXTENDED_GLOB          # Extra globbing operators (e.g. ^, ~)
-setopt INTERACTIVE_COMMENTS   # Allow # comments in the interactive shell
-setopt NO_BEEP                # Quiet down
-setopt COMPLETE_IN_WORD       # Complete from both ends of a word
+setopt EXTENDED_GLOB          # Extra globbing operators (like: ^, ~)
+setopt INTERACTIVE_COMMENTS   # Allow comments like "# comment" in terminal
+setopt NO_BEEP                # Quiet down!
+setopt COMPLETE_IN_WORD       # Complete from both ends of a word;
+                              
+                              # so if you type "lss" and move your
+                              # cursor in front of "l", so "l|ss"
+                              # it will autocomplete to "less"
+                              # without COMPLETE_IN_WORD this wouldnt work
+                              # you can decide if this is useful or not :)
 
 # ============================================================================
 # Key Bindings
 # ============================================================================
-# Prefix-aware history search: type part of a command, then Up/Down
+# Prefix-aware history search; type part of a command, then Up/Down
 bindkey "^[[A" history-search-backward
 bindkey "^[[B" history-search-forward
 
-# Home / End / Delete
+# Home / End / Delete (for you windows users)
 bindkey "^[[H"  beginning-of-line
 bindkey "^[[F"  end-of-line
 bindkey "^[[3~" delete-char
 
-# Ctrl+Left / Ctrl+Right to jump by word
-bindkey "^[[1;5C" forward-word
-bindkey "^[[1;5D" backward-word
+# (macOS) Alt OR Option + Left/Right
+bindkey "^[[1;3C" forward-word
+bindkey "^[[1;3D" backward-word
+bindkey "^[f" forward-word
+bindkey "^[b" backward-word
 
 # ============================================================================
 # PATH(s) (you can add PATHs here under this box)
 # ============================================================================
-
 
 # ============================================================================
 # Configuration
@@ -88,7 +153,12 @@ bindkey "^[[1;5D" backward-word
 N1GHTFALL_CHECK_INTERVAL=${N1GHTFALL_CHECK_INTERVAL:-3600}
 
 # ============================================================================
-# Update Check Function
+# Other stuff!
+# ============================================================================
+export PROMPT_EOL_MARK=""
+
+# ============================================================================
+# function thing to check for updates (  its messy sry :(  )
 # ============================================================================
 check_and_update_n1ghtfall() {
   local install_dir="${HOME}/.n1ghtfall"
@@ -127,7 +197,7 @@ check_and_update_n1ghtfall() {
 }
 
 # ============================================================================
-# Update Function
+# update the thing if there is an update available
 # ============================================================================
 nf-update() {
   local install_dir="${HOME}/.n1ghtfall"
@@ -158,7 +228,7 @@ nf-update() {
 }
 
 # ============================================================================
-# Directory Navigation Aliases
+# Aliases for moving around
 # ============================================================================
 alias ..='cd ..'
 alias ...='cd ../..'
@@ -169,7 +239,7 @@ alias mkdir='mkdir -p'
 alias bd='cd -'
 
 # ============================================================================
-# File Management Aliases
+# File related
 # ============================================================================
 alias ll='ls -lah --color'
 alias ls='ls --color'
@@ -186,9 +256,8 @@ alias duh='du -sh -- * 2>/dev/null | sort -rh'
 alias count='find . -type f | wc -l'
 
 # ============================================================================
-# System Information Aliases
+# System info
 # ============================================================================
-alias ps='ps aux'
 alias ping='ping -c 5'
 alias ports='netstat -tuln'
 alias myip='curl -s https://ipinfo.io/ip'
@@ -196,7 +265,7 @@ alias path='echo $PATH | tr ":" "\n"'
 alias reload='source ~/.zshrc'
 
 # ============================================================================
-# Git Aliases
+# Git aliases for the gitnerds
 # ============================================================================
 alias gs='git status'
 alias ga='git add'
@@ -215,21 +284,21 @@ alias gundo='git reset --soft HEAD~1'
 alias gclean='git branch --merged | grep -Ev "\*|main|master" | xargs -r git branch -d'
 
 # ============================================================================
-# Development Aliases
+# Development?
 # ============================================================================
-alias python='python3'
-alias py='python3'
-alias pip='pip3'
+alias py='python3.15'
+alias pip='pip3.15'
 alias pipstall='pip3 install'
-alias pyhttpserver='python3 -m http.server'
+alias pyhttpserver='python3.15 -m http.server'
 alias vi='vim'
 alias mkexec='chmod +x'
 alias zshrc='subl -n ~/.zshrc'
 alias subln='subl -n'
-alias jsonpp='python3 -m json.tool'
+alias jsonpp='python3.15 -m json.tool'
+alias nocertwget='wget --no-check-certificate'
 
 # ============================================================================
-# Utility Aliases
+# Utilitys
 # ============================================================================
 alias cc='clear'
 alias cls='clear'
@@ -241,9 +310,8 @@ alias 0-256colors='for c in {0..256}; do printf "\e[38;5;${c}m██████
 alias please='sudo $(fc -ln -1)'
 alias copy='clipboard'
 
-# A few purely-for-fun aliases (all safe, all optional)
-alias starwars='telnet towel.blinkenlights.nl'   # classic ASCII Star Wars
-alias parrot='curl -s parrot.live'                # party parrot animation
+# some aliases for cool(?) stuff
+alias starwars='telnet towel.blinkenlights.nl'   # ASCII Star Wars in your terminal!
 if command -v cmatrix &>/dev/null; then
   alias matrix='cmatrix -C cyan'
 fi
@@ -261,14 +329,14 @@ for _n1ghtfall_plugin in \
   "${HOME}/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh"; do
   if [[ -f "$_n1ghtfall_plugin" ]]; then
     source "$_n1ghtfall_plugin"
-    ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=056"
+    ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=cyan"
     break
   fi
 done
 unset _n1ghtfall_plugin
 
 # ============================================================================
-# FZF Integration (only runs if fzf is installed)
+# fzf Compatibility (only works if it is installed)
 # ============================================================================
 if command -v fzf &>/dev/null; then
   for _n1ghtfall_fzf_rc in \
@@ -307,10 +375,10 @@ if command -v fzf &>/dev/null; then
 fi
 
 # ============================================================================
-# Useful Functions
+# Useful(?) commands
 # ============================================================================
 
-# Make a directory and cd into it in one step
+# Make a directory and cd into it in one command
 mkcd() {
   if [[ -z "$1" ]]; then
     echo "Usage: mkcd <dir>"
@@ -327,7 +395,7 @@ up() {
   cd -- "$path"
 }
 
-# Universal archive extractor
+# Universal archive extractor (no memorizing commands anymore!)
 extract() {
   if [[ -z "$1" ]]; then
     echo "Usage: extract <archive>"
@@ -348,7 +416,7 @@ extract() {
     *.gz)      gunzip "$1"     ;;
     *.zip)     unzip "$1"      ;;
     *.rar)     unrar x "$1"    ;;
-    *.7z)      7zz x "$1"       ;;
+    *.7z)      7z x "$1"       ;;
     *.Z)       uncompress "$1" ;;
     *)         echo "'$1': unrecognized archive type" ;;
   esac
@@ -363,7 +431,7 @@ backup() {
   cp -- "$1" "$1.bak.$(date +%Y%m%d%H%M%S)"
 }
 
-# cd into a directory and ls
+# cd into a directory and ls (i wanted this for so long)
 cdls() {
   if [[ -z "$1" ]]; then
     echo "Usage: cdls <dir>"
@@ -373,7 +441,8 @@ cdls() {
 }
 take() { cdls "$@" }
 
-# Random password generator: genpass [length]
+# Random password (or random string) generator: genpass [length]
+# If you really intend to use this as a password generator, please keep it in a (safe) txt file
 genpass() {
   local length=${1:-20}
   LC_ALL=C tr -dc 'A-Za-z0-9!@#$%^&*()_+=' < /dev/urandom | head -c "$length"
@@ -394,7 +463,7 @@ cheat() {
   curl -s "https://cheat.sh/$1"
 }
 
-# Find files by (partial, case-insensitive) name under the cwd
+# find files by (partial, case-insensitive) name under the cwd (so a fzf larp!)
 ff() {
   if [[ -z "$1" ]]; then
     echo "Usage: ff <name-pattern>"
@@ -408,14 +477,17 @@ psg() {
   ps aux | grep -i --color=auto -- "$1" | grep -v grep
 }
 
-# Quick system summary
+# small system summary (dumb version of neofetch/fastfetch)
 sysinfo() {
+  print -P "%F{057}%f%F{057}-%f%F{093}+%f%F{057}-%f%F{093}+%f%F{057}-  [%f%F{093}SYSINFO%f%F{057}]  -%f%F{093}+%f%F{057}-%f%F{093}+%f%F{057}%f%F{057}-"
+  print -P "%F{057}OS:%f%F{093}        $(sw_vers -productName) $(sw_vers -productVersion)%f"
   print -P "%F{057}Arch:%f%F{093}      $(uname -m)%f"
   print -P "%F{057}Host:%f%F{093}      $(hostname)%f"
   print -P "%F{057}Kernel:%f%F{093}    $(uname -sr)%f"
-  print -P "%F{057}Uptime:%f%F{093}    $(uptime -p 2>/dev/null || uptime)%f"
+  print -P "%F{057}Uptime:%f%F{093}   $(uptime -p 2>/dev/null || uptime)%f"
   print -P "%F{057}Shell:%f%F{093}     zsh $ZSH_VERSION%f"
   print -P "%F{057}Term:%f%F{093}      $TERM%f"
+  # print -P "%F{057}Term size:%f%F{093} $(tput cols)x$(tput lines)%f"
 }
 
 # Cross-platform clipboard copy: cat file | clipboard  (or its alias: copy)
@@ -434,7 +506,7 @@ clipboard() {
   fi
 }
 
-# urlencode "some string", urldecode "some%20string"
+# url
 urlencode() {
   python3 -c "import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1]))" "$1"
 }
@@ -442,16 +514,29 @@ urldecode() {
   python3 -c "import sys, urllib.parse; print(urllib.parse.unquote(sys.argv[1]))" "$1"
 }
 
+# black, red, green, yellow, blue, magenta, cyan, white
+
+test_function() {
+  print -P "%K{red}.....Red background%k"
+  print -P "%K{yellow}..Yellow background%k"
+  print -P "%K{green}...Green background%k"
+  print -P "%K{blue}....Blue background%k"
+  print -P "%K{magenta}.Magenta background%k"
+  print -P "%K{cyan}....Cyan background%k"
+  print -P "%K{black}...Black background%k"
+  print -P "%K{white}...White background%k"
+}
+
 # ============================================================================
 # n1ghtfall Banner
 # ============================================================================
 display_banner() {
-  print -P "%F{057}n1ghtfall (%f%F{093}v3.0.1%f%F{057})%f"
-  print -P "%F{057}(%f%F{093}%D{%m/%d/%Y}%@%f%F{057}) %y%f"
-  print -P "%F{053}     ___       _   _   ___     _ _ %f"
+  print -P "%F{057}n1ghtfall (%f%F{093}v3.0.2%f%F{057})%f"
+  print -P "%F{057}(%f%F{093}%D{%m/%d/%Y} %D{%L:%M%p}%f%F{057}) %y%f"
+  print -P "%F{053}     ___       _   _   ___   %f%F{089}+%f%F{053} _ _ %f"
   print -P "%F{057} ___|_  |  ___| |_| |_|  _|___| |%B*%b|%f"
   print -P "%F{063}|   |_| |_| . |   |  _|  _| .'| | |%f"
-  print -P "%F{099}|_|_|_____|_. |_|_|_| |_| |__,|_|_|%f"
+  print -P "%F{099}|_|_|_____|__ |_|_|_| |_| |__,|_|_|%f"
   print -P "%F{105}      %f%F{89}--|=%f%F{099}|___|%f%F{89}==>%f"
   print ""
   print -P "%F{057}[%f%F{093}nf%f%F{057}] %f%F{057}Loaded!%f"
@@ -482,14 +567,13 @@ typeset -g N1GHTFALL_LAST_EXIT=0
 typeset -g N1GHTFALL_CMD_START=
 typeset -g N1GHTFALL_CMD_DURATION=
 
-# Reset terminal colors before executing commands, and start a command timer
 _n1ghtfall_preexec() {
   echo -ne "\e[0m"
   N1GHTFALL_CMD_START=$EPOCHREALTIME
 }
 add-zsh-hook preexec _n1ghtfall_preexec
 
-# Capture exit status + command duration for the prompt
+# get exit status and command duration
 _n1ghtfall_precmd() {
   N1GHTFALL_LAST_EXIT=$?
   N1GHTFALL_CMD_DURATION=""
@@ -508,24 +592,26 @@ n1ghtfall_git_branch() {
   [[ -n "$branch" ]] && print -n "─[%F{111}git:$branch%f]"
 }
 
-# Green check on success, red X on failure
+# light purpleish checkmark when something went good, and red when not good!!!
 n1ghtfall_exit_status() {
   if [[ "${N1GHTFALL_LAST_EXIT:-0}" -eq 0 ]]; then
-    print -n "%F{025}✔︎%f"
+    print -n "%F{063}✔︎%f"
   else
-    print -n "%F{196}✗%f"
+    print -n "%F{088}✗%f"
   fi
 }
 
-# Show how long the last command took, only if it was slow (> 3s)
+# show how long the last command took
 n1ghtfall_duration() {
   [[ -n "$N1GHTFALL_CMD_DURATION" ]] && print -n "─[%F{025}%B$N1GHTFALL_CMD_DURATION%b%f]"
 }
 
-PROMPT=$'╭──[%F{025}%~%f]─[%F{056}%n@$HOST%f]$(n1ghtfall_git_branch)$(n1ghtfall_duration)─[$(n1ghtfall_exit_status)]>\n╰──[%F{056}#%f]───=[%F{056}%B%b%f '
+## Prompt ##
+PROMPT=$'╭──[%F{025}%~%f]─[%F{056}%n@%Bn1ghtfall%b%f]$(n1ghtfall_git_branch)$(n1ghtfall_duration)─[$(n1ghtfall_exit_status)]>\n╰──[%F{056}#%f]───=[%F{056}%B%b%f '
 
+# PROMPT=$'%F{056}%n@n1ghtfall:%f%F{025}%~%f%F{056}$%f '
 # ============================================================================
-# Run Update Check on Shell Start
+# check for updates when shell starts
 # ============================================================================
 check_and_update_n1ghtfall
 
