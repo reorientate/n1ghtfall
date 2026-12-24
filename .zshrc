@@ -5,19 +5,19 @@
 # i dont update this alot, im a single dev and i dont pay much attention to this :(
 # but it doesnt mean that i dont like n1ghtfall :D
 #
-# NOTE: `nf-update` pulls the stock .zshrc from the reorientate/n1ghtfall
-# GitHub repo and overwrites this file, which would wipe these additions.
-# If you want your customizations to survive an update, consider moving
-# anything you keep tweaking into ~/.zshrc.local (sourced at the very end
-# of this file) instead of editing this file directly.
+# NOTE: `nf-update` pulls the unmodified .zshrc from reorientate/n1ghtfall
+# and overwrites .zshrc, whixh would wipe any additions
+# Consider moving any additions and mods to ".zshrc.local" in your ~,
+# it is sourced at the end of this file
+#
 # ============================================================================
 
 #          -|=
-#           |- - * - - = - - * - - #
-#  <[-=-=-=-|    Table of Contents    #
-#           |- - * - - = - - * - - #
+#           |+ - * - - = - - * - - #
+#  <[-=-=-=-$   Table of Contents     #
+#           |+ - * - - = - - * - - #
 #          -|=
-# 
+#
 #       [ Initialization ] > line ~45
 #       [ History Stuff  ] > line ~87
 #       [ Shell QoL      ] > line ~103
@@ -59,19 +59,19 @@ ZSH_HIGHLIGHT_STYLES[single-quoted-argument]='fg=magenta'
 ZSH_HIGHLIGHT_STYLES[double-quoted-argument]='fg=magenta'
 ZSH_HIGHLIGHT_STYLES[double-hyphen-option]='fg=63,bold'
 ZSH_HIGHLIGHT_STYLES[single-hyphen-option]='fg=63,bold'
-ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=red,bg=red'
 ZSH_HIGHLIGHT_STYLES[path_pathseparator]='fg=cyan'
+ZSH_HIGHLIGHT_STYLES[unknown-token]='fg=magenta'
 ZSH_HIGHLIGHT_STYLES[reserved-word]='fg=154,dim'
 ZSH_HIGHLIGHT_STYLES[redirection]='fg=153,dim'
+ZSH_HIGHLIGHT_STYLES[builtin]='fg=blue,bold'
 ZSH_HIGHLIGHT_STYLES[command]='fg=blue,bold'
 ZSH_HIGHLIGHT_STYLES[argument]='fg=53,bold'
 ZSH_HIGHLIGHT_STYLES[function]='fg=93,bold'
-ZSH_HIGHLIGHT_STYLES[builtin]='fg=blue,bold'
 ZSH_HIGHLIGHT_STYLES[assign]='fg=208,bold'
 ZSH_HIGHLIGHT_STYLES[comment]='fg=237,dim'
+ZSH_HIGHLIGHT_STYLES[precommand]='fg=69'
 ZSH_HIGHLIGHT_STYLES[alias]='fg=122'
 ZSH_HIGHLIGHT_STYLES[path]='fg=27'
-ZSH_HIGHLIGHT_STYLES[precommand]='fg=69'
 
 source $(brew --prefix)/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
@@ -260,12 +260,12 @@ alias count='find . -type f | wc -l'
 # ============================================================================
 alias ping='ping -c 5'
 alias ports='netstat -tuln'
-alias myip='curl -s https://ipinfo.io/ip'
+alias whatismyip='curl -s https://icanhazip.com'
 alias path='echo $PATH | tr ":" "\n"'
 alias reload='source ~/.zshrc'
 
 # ============================================================================
-# Git aliases for the gitnerds
+# Git aliases, for them gitnerdz
 # ============================================================================
 alias gs='git status'
 alias ga='git add'
@@ -320,20 +320,20 @@ if command -v fortune &>/dev/null && command -v cowsay &>/dev/null; then
 fi
 
 # ============================================================================
-# Optional Plugins (loaded only if already installed - never errors)
+# this will load zsh autosuggestions, uncomment if you want to use it
 # ============================================================================
-for _n1ghtfall_plugin in \
-  "/usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh" \
-  "/usr/local/share/zsh-autosuggestions/zsh-autosuggestions.zsh" \
-  "/opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh" \
-  "${HOME}/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh"; do
-  if [[ -f "$_n1ghtfall_plugin" ]]; then
-    source "$_n1ghtfall_plugin"
-    ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=cyan"
-    break
-  fi
-done
-unset _n1ghtfall_plugin
+# for _n1ghtfall_plugin in \
+#   "/usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh" \
+#   "/usr/local/share/zsh-autosuggestions/zsh-autosuggestions.zsh" \
+#   "/opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh" \
+#   "${HOME}/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh"; do
+#   if [[ -f "$_n1ghtfall_plugin" ]]; then
+#     source "$_n1ghtfall_plugin"
+#     ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE="fg=cyan"
+#     break
+#   fi
+# done
+# unset _n1ghtfall_plugin
 
 # ============================================================================
 # fzf Compatibility (only works if it is installed)
@@ -516,7 +516,7 @@ urldecode() {
 
 # black, red, green, yellow, blue, magenta, cyan, white
 
-test_function() {
+test4bitzshcolors() {
   print -P "%K{red}.....Red background%k"
   print -P "%K{yellow}..Yellow background%k"
   print -P "%K{green}...Green background%k"
